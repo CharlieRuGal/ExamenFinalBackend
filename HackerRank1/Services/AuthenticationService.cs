@@ -4,20 +4,26 @@ namespace HackerRank1.Services;
 
 public interface IAuthenticationService
 {
-    Task<User> AuthenticateAsync(string email, string password);
+    Task<User?> AuthenticateAsync(string email, string password);
 }
 
 public class AuthenticationService : IAuthenticationService
 {
-
-    public async Task<User> AuthenticateAsync(string email, string password)
+    public Task<User?> AuthenticateAsync(string email, string password)
     {
         if (email == "admin" && password == "1234")
         {
-            return new User() { Id = 1, Email = email, Password = password, Role = "admin" };
+            User user = new User()
+            {
+                Id = 1,
+                Email = email,
+                Password = password,
+                Role = "admin"
+            };
+
+            return Task.FromResult<User?>(user);
         }
 
-        return null;
+        return Task.FromResult<User?>(null);
     }
-
 }
